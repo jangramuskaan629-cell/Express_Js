@@ -94,26 +94,65 @@
 
 // MIDDLEWARE IN EXPRESS - backbone of express applications (execute any code, modify requests and responses, end request-response cycle, call next middleware in the stack)
 
-const express = require('express');(
+// const express = require('express');
 // const app = express();
 // const port = 8080;
 
 // Middleware to parse JSON body requests
-app.use(express.json()));
+// app.use(express.json());
 
 // Middleware to parse URl-encoded request bodies
-app.use(express.urlencoded({ extended: true }));
+// app.use(express.urlencoded({ extended: true }));
 
 // Middleware to serve static files from a directory
-app.use(express.static('public'));
+// app.use(express.static('public'));
 
 // POST route that uses JSON middleware
-app.post('/app/users', (req,res) => {
+// app.post('/app/users', (req,res) => {
     // req.body contains the parsed JSON data
-    console.log(req.body);
-    res.status(201).json({ message: 'User created ', user: req.body});
+//     console.log(req.body);
+//     res.status(201).json({ message: 'User created ', user: req.body});
+// });
+
+// app.listen(port, () => {
+//     console.log(`Example app listening at http://localhost:${port}`)
+// });
+
+
+
+
+// ERROR HANDLING IN EXPRESS - done through special middleware functions that have four arguments: (err, req, res, next)
+
+const express = require('express');
+const app = express();
+const port = 8080;
+
+// Route that may through an error
+app.get('/error', (req,res) => {
+    // Simulating an error
+    throw new Error('Something went wrong!');
 });
 
-app.listen(port, () => {
-    console.log(`Example app listening at http://localhost:${port}`)
+// Route that uses next(error) for asynchronous code
+app.get('/async-error',(req,res,next) => {
+    setTimeout(() => {
+        try {
+            const result = nonExistentFunction();     //This will throw an error
+            res.send(result);
+        }
+        catch(error){
+            next(error);    //Pass the error to express
+        }
+    }, 100);
+});
+
+// Custom error handling middleware
+//Must have four arguments to be recognized as an error handling middleware
+app.use((err,req,res,next) => {
+    console.error(err.stack);
+    res.status(500).send('Something broke!');
+});
+
+app.listen(port,() => {
+    console.log(`Example listening at http://localhost:${port}`);
 });
