@@ -123,36 +123,68 @@
 
 // ERROR HANDLING IN EXPRESS - done through special middleware functions that have four arguments: (err, req, res, next)
 
+// const express = require('express');
+// const app = express();
+// const port = 8080;
+
+// Route that may through an error
+// app.get('/error', (req,res) => {
+//     // Simulating an error
+//     throw new Error('Something went wrong!');
+// });
+
+// Route that uses next(error) for asynchronous code
+// app.get('/async-error',(req,res,next) => {
+//     setTimeout(() => {
+//         try {
+//             const result = nonExistentFunction();     //This will throw an error
+//             res.send(result);
+//         }
+//         catch(error){
+//             next(error);    //Pass the error to express
+//         }
+//     }, 100);
+// });
+
+// Custom error handling middleware
+// Must have four arguments to be recognized as an error handling middleware
+// app.use((err,req,res,next) => {
+//     console.error(err.stack);
+//     res.status(500).send('Something broke!');
+// });
+
+// app.listen(port,() => {
+//     console.log(`Example listening at http://localhost:${port}`);
+// });
+
+
+
+
+// SERVING STATIC FIILES
+
 const express = require('express');
+const path = require('path');
 const app = express();
 const port = 8080;
 
-// Route that may through an error
-app.get('/error', (req,res) => {
-    // Simulating an error
-    throw new Error('Something went wrong!');
-});
+// Serve static files from 'public' directory
+app.use(express.static('public'));
 
-// Route that uses next(error) for asynchronous code
-app.get('/async-error',(req,res,next) => {
-    setTimeout(() => {
-        try {
-            const result = nonExistentFunction();     //This will throw an error
-            res.send(result);
-        }
-        catch(error){
-            next(error);    //Pass the error to express
-        }
-    }, 100);
-});
+// Specify a virtual path prefix for static files
+app.use('/static',express.static('public'));
 
-// Custom error handling middleware
-//Must have four arguments to be recognized as an error handling middleware
-app.use((err,req,res,next) => {
-    console.error(err.stack);
-    res.status(500).send('Something broke!');
+// Using absolute path to serve path files
+app.use('./assets',express.static(path.join(__dirname,'public')));
+
+app.get('./', (req,res) => {
+    res.send(`
+        <h1>Welcome to the Static Files Example</h1>
+        <img src="/images/logo.png" alt="Logo">
+        <link rel = "stylesheet" href="/css/style.css">
+        <script src="/js/script.js"></script>
+        `);
 });
 
 app.listen(port,() => {
-    console.log(`Example listening at http://localhost:${port}`);
+    console.log(`Server is running on http://localhost:${port}`);   
 });
