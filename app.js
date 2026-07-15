@@ -162,29 +162,54 @@
 
 // SERVING STATIC FIILES
 
+// const express = require('express');
+// const path = require('path');
+// const app = express();
+// const port = 8080;
+
+// Serve static files from 'public' directory
+// app.use(express.static('public'));
+
+// Specify a virtual path prefix for static files
+// app.use('/static',express.static('public'));
+
+// Using absolute path to serve path files
+// app.use('./assets',express.static(path.join(__dirname,'public')));
+
+// app.get('./', (req,res) => {
+//     res.send(`
+//         <h1>Welcome to the Static Files Example</h1>
+//         <img src="/images/logo.png" alt="Logo">
+//         <link rel = "stylesheet" href="/css/style.css">
+//         <script src="/js/script.js"></script>
+//         `);
+// });
+
+// app.listen(port,() => {
+//     console.log(`Server is running on http://localhost:${port}`);   
+// });
+
+
+
+
+
+// ROUTING IN SPARATE FILES
+
 const express = require('express');
-const path = require('path');
+const usersRouter = require('./routes/users');
+const productsRouter = require('./routes/products');
+
 const app = express();
 const port = 8080;
 
-// Serve static files from 'public' directory
-app.use(express.static('public'));
+// Use the routers
+app.use('/users', usersRouter);
+app.use('/products', productsRouter);
 
-// Specify a virtual path prefix for static files
-app.use('/static',express.static('public'));
-
-// Using absolute path to serve path files
-app.use('./assets',express.static(path.join(__dirname,'public')));
-
-app.get('./', (req,res) => {
-    res.send(`
-        <h1>Welcome to the Static Files Example</h1>
-        <img src="/images/logo.png" alt="Logo">
-        <link rel = "stylesheet" href="/css/style.css">
-        <script src="/js/script.js"></script>
-        `);
+app.get('/', (req, res) => {
+  res.send('Main application home page');
 });
 
-app.listen(port,() => {
-    console.log(`Server is running on http://localhost:${port}`);   
+app.listen(port, () => {
+  console.log(`Example app listening at http://localhost:${port}`);
 });
