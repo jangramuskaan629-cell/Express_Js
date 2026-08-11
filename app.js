@@ -195,21 +195,21 @@
 
 // ROUTING IN SPARATE FILES
 
-const express = require('express');
-const usersRouter = require('./routes/users');
-const productsRouter = require('./routes/products');
+// const express = require('express');
+// const usersRouter = require('./routes/users');
+// const productsRouter = require('./routes/products');
 
-const app = express();
-const port = 8080;
+// const app = express();
+// const port = 8080;
 
-// Use the routers
-app.use('/users', usersRouter);
-app.use('/products', productsRouter);
+// // Use the routers
+// app.use('/users', usersRouter);
+// app.use('/products', productsRouter);
 
-app.get('/', (req, res) => {
-  res.send('Main application home page');
-});
+// app.get('/', (req, res) => {
+//   res.send('Main application home page');
+// });
 
-app.listen(port, () => {
-  console.log(`Example app listening at http://localhost:${port}`);
-});
+// app.listen(port, () => {
+//   console.log(`Example app listening at http://localhost:${port}`);
+// });
